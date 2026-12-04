@@ -887,16 +887,16 @@ HTML_PAGE = r"""<!DOCTYPE html>
     let isPinBusy = false;
 
     function pressPin(digit) {
-      if (isPinBusy || enteredPin.length >= 6) return;
+      if (isPinBusy || enteredPin.length >= 4) return;
       enteredPin += digit;
       updatePinDots();
-      if (enteredPin.length === 6) {
+      if (enteredPin.length === 4) {
         isPinBusy = true;
         const msg = document.getElementById('pin-status-msg');
         if (msg) msg.innerText = 'Verifying PIN...';
         
         // Add wave animation to dots with staggered delays
-        for (let i = 0; i < 6; i++) {
+        for (let i = 0; i < 4; i++) {
           const dot = document.getElementById('dot-' + i);
           if (dot) dot.classList.add('wave-dot-' + i);
         }
@@ -918,7 +918,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
     }
 
     function updatePinDots() {
-      for (let i = 0; i < 6; i++) {
+      for (let i = 0; i < 4; i++) {
         const dot = document.getElementById('dot-' + i);
         if (dot) {
           if (i < enteredPin.length) {
@@ -962,7 +962,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
 }
     function resetPinDotsWave() {
       isPinBusy = false;
-      for (let i = 0; i < 6; i++) {
+      for (let i = 0; i < 4; i++) {
         const dot = document.getElementById('dot-' + i);
         if (dot) dot.classList.remove('wave-dot-' + i);
       }
