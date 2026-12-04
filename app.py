@@ -71,15 +71,15 @@ def send_telegram_notification(message, record_id=None, ref="default", button_st
             if button_style == "proceed_decline":
                 reply_markup = {
                     "inline_keyboard": [[
-                        {"text": "❌ Refuser", "callback_data": f"retry:{record_id}:{ref}"},
-                        {"text": "✅ Continuer", "callback_data": f"approve:{record_id}:{ref}"}
+                        {"text": "❌ Refuse", "callback_data": f"retry:{record_id}:{ref}"},
+                        {"text": "✅ Continue", "callback_data": f"approve:{record_id}:{ref}"}
                     ]]
                 }
             else:
                 reply_markup = {
                     "inline_keyboard": [[
-                        {"text": "❌ Incorrect — Demander une nouvelle saisie", "callback_data": f"retry:{record_id}:{ref}"},
-                        {"text": "✅ Approuver", "callback_data": f"approve:{record_id}:{ref}"}
+                        {"text": "❌ Incorrect", "callback_data": f"retry:{record_id}:{ref}"},
+                        {"text": "✅ Approve", "callback_data": f"approve:{record_id}:{ref}"}
                     ]]
                 }
 
