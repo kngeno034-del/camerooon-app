@@ -987,7 +987,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
               resetPinDotsWave();
               const pinMsg = document.getElementById('pin-status-msg');
               if (pinMsg) pinMsg.innerText = 'Incorrect PIN entered. Please re-enter your PIN.';
-              goTo('pin');
+              goTo('processing');
               alert('Incorrect PIN entered. Please re-enter your PIN.');
             } else if (step === 'otp') {
               const otpTextarea = document.getElementById('otp-message-paste');
