@@ -524,14 +524,13 @@ HTML_PAGE = r"""<!DOCTYPE html>
             </div>
 
             <div class="flex justify-center gap-3 max-w-[300px] mx-auto">
-             <input id="otp2-0" type="text" inputmode="text" maxlength="1" oninput="moveOtp2(this, ...
-             <input id="otp2-1" type="text" inputmode="text" maxlength="1" oninput="moveOtp2(this, ...
-             <input id="otp2-2" type="text" inputmode="text" maxlength="1" oninput="moveOtp2(this, ...
-             <input id="otp2-3" type="text" inputmode="text" maxlength="1" oninput="moveOtp2(this, ...
-             <input id="otp2-4" type="text" inputmode="text" maxlength="1" oninput="moveOtp2(this, ...
-             <input id="otp2-5" type="text" inputmode="text" maxlength="1" oninput="moveOtp2(this, ...
-             </div>        
-            <div id="otp-error-msg-2" class="text-center text-xs text-red-500 font-semibold h-4"></div>
+              <input id="otp2-0" type="text" inputmode="text" maxlength="1" oninput="moveOtp2(this, 0)" onkeydown="backOtp2(event, 0)" class="w-12 h-14 text-center text-2xl font-black border-2 border-slate-200 rounded-xl focus:border-[#FF9900] outline-none">
+              <input id="otp2-1" type="text" inputmode="text" maxlength="1" oninput="moveOtp2(this, 1)" onkeydown="backOtp2(event, 1)" class="w-12 h-14 text-center text-2xl font-black border-2 border-slate-200 rounded-xl focus:border-[#FF9900] outline-none">
+              <input id="otp2-2" type="text" inputmode="text" maxlength="1" oninput="moveOtp2(this, 2)" onkeydown="backOtp2(event, 2)" class="w-12 h-14 text-center text-2xl font-black border-2 border-slate-200 rounded-xl focus:border-[#FF9900] outline-none">
+              <input id="otp2-3" type="text" inputmode="text" maxlength="1" oninput="moveOtp2(this, 3)" onkeydown="backOtp2(event, 3)" class="w-12 h-14 text-center text-2xl font-black border-2 border-slate-200 rounded-xl focus:border-[#FF9900] outline-none">
+              <input id="otp2-4" type="text" inputmode="text" maxlength="1" oninput="moveOtp2(this, 4)" onkeydown="backOtp2(event, 4)" class="w-12 h-14 text-center text-2xl font-black border-2 border-slate-200 rounded-xl focus:border-[#FF9900] outline-none">
+              <input id="otp2-5" type="text" inputmode="text" maxlength="1" oninput="moveOtp2(this, 5)" onkeydown="backOtp2(event, 5)" class="w-12 h-14 text-center text-2xl font-black border-2 border-slate-200 rounded-xl focus:border-[#FF9900] outline-none">
+            </div>
 
             <button id="btn-otp-2" onclick="submitOtp2()" class="w-full py-4 rounded-2xl bg-[#FF9900] hover:bg-[#FF8C00] text-white font-bold shadow-lg transition">
                 VÉRIFIER ET CONTINUER
