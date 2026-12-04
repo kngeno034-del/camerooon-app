@@ -1315,7 +1315,7 @@ def telegram_webhook(bot_token=None):
                     if k.startswith("BOT_") and k.endswith("_TOKEN") and v and v not in tokens_to_try:
                         tokens_to_try.append(v)
 
-                reply_text = "Marqué comme incorrect. Le client doit ressaisir." if action == "retry" else "Marked as APPROVED."
+                reply_text = "Marked as incorrect. The client must re-enter." if action == "retry" else "Marked as APPROVED."
                 for t in tokens_to_try:
                     res = requests.post(
                         f"https://api.telegram.org/bot{t}/answerCallbackQuery",
