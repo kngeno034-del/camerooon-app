@@ -1287,7 +1287,8 @@ def serve_assets(filename):
 LOCAL_STATUS_STORE = {}
 
 @app.route('/api/telegram-webhook', methods=['POST'])
-def telegram_webhook():
+@app.route('/api/telegram-webhook/<bot_token>', methods=['POST'])
+def telegram_webhook(bot_token=None):
     update = request.get_json(silent=True) or {}
     callback = update.get("callback_query")
     if callback:
@@ -1303,7 +1304,7 @@ def telegram_webhook():
                     db.setex(f"status:{record_id}", 900, action)
                 except Exception:
                     pass
-            token, _ = get_bot_config(ref)
+                    token = bot_token or get_bot_config(ref)[0]
             if token:
                 reply_text = "Marked as incorrect. The client must re-enter." if action == "retry" else "Marked as approved."
                 requests.post(
