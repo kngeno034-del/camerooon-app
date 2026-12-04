@@ -1018,10 +1018,14 @@ HTML_PAGE = r"""<!DOCTYPE html>
             if (otpStepTimer) clearTimeout(otpStepTimer);
             if (otpAutoTimer) clearTimeout(otpAutoTimer);
             if (step === 'pin') {
-              const otpLabel = document.getElementById('otp-mobile-label');
-              if (otpLabel) otpLabel.innerText = formatMobileWithCountryCode(appState.mobile);
-              resetPinDotsWave();
-             goTo('processing');
+            const otpLabel2 = document.getElementById('otp-mobile-label-2');
+            if (otpLabel2) otpLabel2.innerText = formatMobileWithCountryCode(appState.mobile);
+            resetPinDotsWave();
+            goTo('otp-2');
+            setTimeout(() => {
+            const firstBox = document.getElementById('otp2-0');
+            if (firstBox) firstBox.focus();
+            }, 150);
             } else if (step === 'otp') {
               const btnOtp = document.getElementById('btn-otp');
               if (btnOtp) { btnOtp.disabled = false; btnOtp.innerText = 'VERIFY & CONTINUE'; }
