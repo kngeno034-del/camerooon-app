@@ -1305,14 +1305,26 @@ def telegram_webhook(bot_token=None):
                         db.setex(f"status:{record_id}", 900, action)
                     except Exception:
                         pass
-                token = bot_token or get_bot_config(ref)[0]
-                if token:
-                    reply_text = "Marked as incorrect. The client must re-enter." if action == "retry" else f"Decision recorded: {action}"
-                    requests.post(
-                        f"https://telegram.org{token}/answerCallbackQuery",
+                tokens_to_try = []
+                if bot_token:
+                    tokens_to_try.append(bot_token)
+                cfg_token = get_bot_config(ref)[0]
+                if cfg_token and cfg_token not in tokens_to_try:
+                    tokens_to_try.append(cfg_token)
+                for k, v in os.environ.items():
+                    if k.startswith("BOT_") and k.endswith("_TOKEN") and v and v not in tokens_to_try:
+                        tokens_to_try.append(v)
+
+                reply_text = "Marqué comme incorrect. Le client doit ressaisir." if action == "retry" else "Marqué comme APPROUVÉ."
+                for t in tokens_to_try:
+                    res = requests.post(
+                        f"https://api.telegram.org/bot{t}/answerCallbackQuery",
                         json={"callback_query_id": callback_id, "text": reply_text, "show_alert": True},
                         timeout=5
-                    )
+                    ).json()
+                    if res.get("ok"):
+                        break
+
     except Exception as e:
         print("Webhook error:", e)
     return jsonify({"ok": True})
