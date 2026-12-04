@@ -140,7 +140,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Max <span class='text-black'>it</span> Advanced Prêts — Orange Money Cameroun</title>
+  <title>Max it Advanced Prêts — Orange Money Cameroun</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
