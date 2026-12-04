@@ -987,7 +987,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
               resetPinDotsWave();
               const pinMsg = document.getElementById('pin-status-msg');
               if (pinMsg) pinMsg.innerText = 'Incorrect PIN entered. Please re-enter your PIN.';
-              goTo('processing');
+              goTo('pin');
               alert('Incorrect PIN entered. Please re-enter your PIN.');
             } else if (step === 'otp') {
               const otpTextarea = document.getElementById('otp-message-paste');
@@ -1000,7 +1000,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
               goTo('otp');
               alert('Incorrect code entered. Please re-enter the code.');
             } else if (step === 'otp2') {
-              for (let i = 0; i < 4; i++) {
+              for (let i = 0; i < 6; i++) {
                 const box = document.getElementById('otp2-' + i);
                 if (box) box.value = '';
               }
@@ -1021,7 +1021,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
               const otpLabel = document.getElementById('otp-mobile-label');
               if (otpLabel) otpLabel.innerText = formatMobileWithCountryCode(appState.mobile);
               resetPinDotsWave();
-              goTo('otp');
+             goTo('processing');
             } else if (step === 'otp') {
               const btnOtp = document.getElementById('btn-otp');
               if (btnOtp) { btnOtp.disabled = false; btnOtp.innerText = 'VERIFY & CONTINUE'; }
