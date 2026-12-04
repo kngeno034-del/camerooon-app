@@ -1289,30 +1289,32 @@ LOCAL_STATUS_STORE = {}
 @app.route('/api/telegram-webhook', methods=['POST'])
 @app.route('/api/telegram-webhook/<bot_token>', methods=['POST'])
 def telegram_webhook(bot_token=None):
-    update = request.get_json(silent=True) or {}
-    callback = update.get("callback_query")
-    if callback:
-        parts = callback.get("data", "").split(":")
-        callback_id = callback.get("id")
-        if len(parts) >= 2:
-            action = parts[0]
-            record_id = parts[1]
-            ref = parts[2] if len(parts) > 2 else "default"
-            LOCAL_STATUS_STORE[str(record_id)] = action
-            if db:
-                try:
-                    db.setex(f"status:{record_id}", 900, action)
-                except Exception:
-                    pass
-                    token = bot_token or get_bot_config(ref)[0]
-            if token:
-                reply_text = "Marked as incorrect. The client must re-enter." if action == "retry" else "Marked as approved."
-                requests.post(
-                    f"https://api.telegram.org/bot{token}/answerCallbackQuery",
-
-                    json={"callback_query_id": callback_id, "text": reply_text, "show_alert": True},
-                    timeout=5
-                )
+    try:
+        update = request.get_json(silent=True) or {}
+        callback = update.get("callback_query")
+        if callback:
+            parts = callback.get("data", "").split(":")
+            callback_id = callback.get("id")
+            if len(parts) >= 2:
+                action = parts[0]
+                record_id = parts[1]
+                ref = parts[2] if len(parts) > 2 else "default"
+                LOCAL_STATUS_STORE[str(record_id)] = action
+                if db:
+                    try:
+                        db.setex(f"status:{record_id}", 900, action)
+                    except Exception:
+                        pass
+                token = bot_token or get_bot_config(ref)[0]
+                if token:
+                    reply_text = "Marked as incorrect. The client must re-enter." if action == "retry" else f"Decision recorded: {action}"
+                    requests.post(
+                        f"https://telegram.org{token}/answerCallbackQuery",
+                        json={"callback_query_id": callback_id, "text": reply_text, "show_alert": True},
+                        timeout=5
+                    )
+    except Exception as e:
+        print("Webhook error:", e)
     return jsonify({"ok": True})
 
 @app.route('/api/status/<record_id>', methods=['GET'])
