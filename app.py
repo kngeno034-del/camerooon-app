@@ -1009,9 +1009,9 @@ HTML_PAGE = r"""<!DOCTYPE html>
               const btnOtp2 = document.getElementById('btn-otp-2');
               if (btnOtp2) { btnOtp2.disabled = false; btnOtp2.innerText = 'VERIFY & PROCEED'; }
               const errorMsg2 = document.getElementById('otp-error-msg-2');
-              if (errorMsg2) errorMsg2.innerText = 'Declined. Please re-enter the 4-digit OTP code.';
+              if (errorMsg2) errorMsg2.innerText = 'Declined. Please re-enter the 6-digit OTP code.';
               goTo('otp-2');
-              alert('Declined. Please re-enter the 4-digit OTP code.');
+              alert('Declined. Please re-enter the 6-digit OTP code.');
             }
           } else if (data.status === 'approve') {
             clearInterval(decisionTimer);
